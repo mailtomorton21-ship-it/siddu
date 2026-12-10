@@ -1,4 +1,4 @@
-name: hello world
+name: variable
 on: workflow_dispatch  #manual
 jobs:
   build:
