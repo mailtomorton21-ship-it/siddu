@@ -1,6 +1,5 @@
 name: Github action demo
-on:
-  push:
+on: workflow_dispatch
 jobs:
   action-demo
     runs-on: ubuntu-22.04
