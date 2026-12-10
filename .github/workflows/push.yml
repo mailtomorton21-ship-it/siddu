@@ -1,16 +1,10 @@
-name: push
-on:
-  push:
-    branches:
-      - main
-      - develop
-      - release/**
-  pull_request:
-    branches:
-      - main
+name: Github action demo
+on: workflow_dispatch
 jobs:
-  build:
+  action-demo
     runs-on: ubuntu-22.04
     steps:
-      - name: build step
-        run: echo "buid job test "
+      - name: checkouT
+        uses: action/checkout@v4
+      - name: print index.html file
+        run: cat index.html
