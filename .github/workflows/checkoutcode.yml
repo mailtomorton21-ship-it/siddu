@@ -2,7 +2,7 @@ name: Github action demo
 on: 
   workflow_dispatch:
 jobs:
-  action-demo
+  action-demo:
     runs-on: ubuntu-22.04
     steps:
       - name: checkouT
