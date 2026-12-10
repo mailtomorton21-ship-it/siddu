@@ -5,4 +5,6 @@ jobs:
     runs-on: ubuntu-latest   # whereshould run
     steps:
       - name: hello step
-        run: echo "welcome"
+        run: |
+          echo "one"
+          echo "two"
