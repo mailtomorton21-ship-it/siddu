@@ -1,0 +1,8 @@
+name: hello world
+on: workflow_dispatch  #manual
+jobs:
+  hello:
+    runs-on: ubuntu-latest   # whereshould run
+    steps:
+      - name: hello step
+        run: echo "welcome"
