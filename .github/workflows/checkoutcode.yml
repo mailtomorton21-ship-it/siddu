@@ -1,10 +1,11 @@
 name: Github action demo
-on: workflow_dispatch
+on: 
+  workflow_dispatch:
 jobs:
   action-demo
     runs-on: ubuntu-22.04
     steps:
       - name: checkouT
-        uses: action/checkout@v4
+        uses: actions/checkout@v4
       - name: print index.html file
         run: cat index.html
