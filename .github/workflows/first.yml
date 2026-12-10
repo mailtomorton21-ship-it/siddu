@@ -1,10 +1,19 @@
 name: hello world
 on: workflow_dispatch  #manual
 jobs:
-  hello:
-    runs-on: ubuntu-latest   # whereshould run
+  build:
+    runs-on: ubuntu-22.04
     steps:
-      - name: hello step
-        run: |
-          echo "one"
-          echo "two"
+      - name: build step
+        run: echo "buid job"
+  test:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: test
+        run: echo "test job"
+  depoly:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: depoy
+        run: echo "depoy job"
+    
