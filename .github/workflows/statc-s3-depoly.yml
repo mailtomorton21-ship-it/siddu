@@ -1,0 +1,20 @@
+name: Deploy HTML to s3
+on: push
+jobs:
+  deploy:  
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code from repo
+        uses: actions/checkout@v4
+      - name: configure aws credebtials
+        uses: actions/configure-aws-credential@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY }}
+          aws-secret-acess-key: ${{ secrets.AWS_SECRET_KEY}}
+          aws-region: eu-west-1
+      - name: static code to s3
+        run: |
+          aws s3 sync ./  s3://jhc-gha-static-website-demo/ \
+          --exclude "*" \
+          --inclide "index.html"
+      
