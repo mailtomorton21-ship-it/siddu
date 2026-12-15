@@ -1,7 +1,10 @@
 name: env-demo
 on: workflow_dispatch
-env: "dev"
+env:
+  APP_ENV: "dev"
 jobs:
   env_demofirst:
+    runs:on: ubuntu-latest
+    steps:
     - name: conneting to env:
       run: echo "app is connecting to $APP_ENV"
