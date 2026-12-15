@@ -5,7 +5,7 @@ env:
   APP_ENV: dev
 jobs:
   env_demofirst:
-    runs:on: ubuntu-latest
+    runs-on: ubuntu-latest
     steps:
-    - name: conneting to env:
+    - name: conneting to env
       run: echo "app is connecting to $APP_ENV"
