@@ -19,4 +19,4 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: deploy the app
-        run: echo "deploying the {{{inputs.artfact-tag}} app to ${{inputs.environments}}"
+        run: echo "deploying the ${{inputs.artfact-tag}} app to ${{inputs.environments}}"
