@@ -1,0 +1,11 @@
+name: Outputs demo
+on: push
+jobs:
+  jobs1:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: step one
+        id: step1
+        run: echo "version=0.0.2" >> $GITHHUB_OUTPUT
+      - name: step two
+        run: echo "this version is${{steps.step1.outputs.version}}
