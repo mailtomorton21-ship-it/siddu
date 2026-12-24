@@ -13,7 +13,7 @@ on:
           - prod
       artfact-tag:
         description:  choose the git tags
-        required: false
+        required: true
 jobs:
   inputs-demmo:
     runs-on: ubuntu-22.04
