@@ -12,4 +12,7 @@ jobs:
           echo "${{github.ref_name}}"
       - name: print all variable under github
         run: echo "${{tojson(github)}}"
+
+      - name: print environment variables
+        run: echo "$GITHUB_SHA"
         
