@@ -8,3 +8,5 @@ jobs:
         run: |
           echo "this workflow is triggered by ${{github.actor}}"
           echo "the repo name is ${{github.repository}}"
+          echo "the event${{github.event_name}}"
+          echo "${{github.ref_name}}"
