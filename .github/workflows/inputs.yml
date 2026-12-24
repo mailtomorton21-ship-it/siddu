@@ -1,0 +1,14 @@
+name: Input
+on:
+  workflow_dispatch:
+    inputs:
+      environments:
+        description: choose the env to deploy
+        required: true
+        default: dev  
+jobs:
+  inputs-demmo:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: deploy the app
+        run: echo "deploying the app to ${{inputs.environments}}"
