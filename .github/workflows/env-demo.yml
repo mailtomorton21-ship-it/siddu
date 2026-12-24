@@ -10,4 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: conneting to env
+      env:
+        APP_ENV: "prod"
       run: echo "app is connecting to $APP_ENV"
