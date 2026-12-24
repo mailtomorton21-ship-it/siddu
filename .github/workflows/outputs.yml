@@ -6,6 +6,8 @@ jobs:
     steps:
       - name: step one
         id: step1
-        run: echo "version=0.0.2" >> $GITHHUB_OUTPUT
+        run: |
+          echo "version=0.0.2" >> $GITHHUB_OUTPUT
       - name: step two
-        run: echo "this version is${{steps.step1.outputs.version}}"
+        run: |
+          echo "this version is${{steps.step1.outputs.version}}"
