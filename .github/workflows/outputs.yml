@@ -10,4 +10,4 @@ jobs:
           echo "version=0.0.2" >> $GITHHUB_OUTPUT
       - name: step two
         run: |
-          echo "this version is${{steps.step1.outputs.version}}"
+          echo "this version is${{ steps.step1.outputs.version }}"
