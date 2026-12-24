@@ -7,8 +7,8 @@ on:
         required: true
         type: choice
         options:
-          - dev
           - test
+          - dev
           - prod
       artfact-tag:
         description:  choose the git tags
