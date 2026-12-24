@@ -10,3 +10,6 @@ jobs:
           echo "the repo name is ${{github.repository}}"
           echo "the event${{github.event_name}}"
           echo "${{github.ref_name}}"
+      - name: print all variable under github
+        run: echo "${{tojson(github)}}"
+        
