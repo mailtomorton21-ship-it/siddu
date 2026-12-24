@@ -1,0 +1,9 @@
+name: context
+on: push
+jobs:
+  context-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: use context
+        run: |
+          echo "this workflow is triggered by ${{github}}"
