@@ -5,10 +5,18 @@ on:
       environments:
         description: choose the env to deploy
         required: true
-        default: dev  
+        default: dev
+        type: choice
+        options:
+          - dev
+          - test
+          - prod
+      artfact-tag:
+        description:  choose the git tags
+        required: false
 jobs:
   inputs-demmo:
     runs-on: ubuntu-22.04
     steps:
       - name: deploy the app
-        run: echo "deploying the app to ${{inputs.environments}}"
+        run: echo "deploying the {{{inputs.artfact-tag}} app to ${{inputs.environments}}"
