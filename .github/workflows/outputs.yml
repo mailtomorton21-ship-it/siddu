@@ -1,13 +1,18 @@
 name: Outputs demo
 on: push
 jobs:
-  jobs1:
+  build:
+    outputs:
+      version: ${{ steps.step1.outputs.version}}
     runs-on: ubuntu-22.04
     steps:
       - name: step one
         id: step1
-        run: |
-          echo "version=0.0.2" >> "$GITHUB_OUTPUT"
-      - name: step two
-        run: |
-          echo "this version is${{ steps.step1.outputs.version }}"
+        run: echo "version=0.0.2" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: build
+    runs-on: ubuntu-22.04
+    steps:
+      - name: deploy the app
+        run: echo "we are deploying the app with version ${{ needs.build.outputs.version}}"
+
