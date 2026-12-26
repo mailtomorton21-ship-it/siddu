@@ -1,4 +1,4 @@
-name: outputs1    
+name: outputs12    
 on: push
 jobs:
   build:
