@@ -10,4 +10,4 @@ jobs:
     steps:
       - name: run if the main
         if: github.actor == 'siddu' || github.actor == 'mailtomorton21-ship-it'
-        run: echo "Running from  the main"
+        run: echo "running from siddu or repo"
