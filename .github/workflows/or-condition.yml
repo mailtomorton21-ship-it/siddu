@@ -1,4 +1,4 @@
-name: if conditaion  
+name: or conditaion  
 on: 
   push:
     branches:
