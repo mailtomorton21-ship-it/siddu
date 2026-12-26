@@ -16,7 +16,7 @@ jobs:
         run: echo "building the app"
   deploy:
     runs-on: ubuntu-22.04
-    if: github.event_name == 'push' && github.event_name == 'main'
+    if: github.event_name == 'push' && github.ref_name == 'main'
     steps:
       - name: deploy step
         run: echo "deploying the app"
