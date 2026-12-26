@@ -9,7 +9,5 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: run if the main
-        if: ${{ github.ref_name == 'main' }}
+        if: github.actor == 'siddu' || github.actor == 'mailtomorton21-ship-it'
         run: echo "Running from  the main"
-      - name:  run this step
-        run: echo "running this step"
