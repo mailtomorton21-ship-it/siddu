@@ -7,7 +7,7 @@ jobs:
       version: ${{ steps.steps1.outputs.version }}
     steps:  
       -  name: build app
-         id: steps  
+         id: steps1 
          run: echo "version=0.0.1" >> $GITHUB_OUTPUT
   DEPLOY:
     needs: build
