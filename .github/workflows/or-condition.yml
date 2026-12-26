@@ -1,0 +1,15 @@
+name: if conditaion  
+on: 
+  push:
+    branches:
+      - main
+      - develop
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: run if the main
+        if: ${{ github.ref_name == 'main' }}
+        run: echo "Running from  the main"
+      - name:  run this step
+        run: echo "running this step"
