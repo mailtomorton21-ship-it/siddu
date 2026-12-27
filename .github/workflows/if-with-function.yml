@@ -1,0 +1,40 @@
+name: nice if example
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - feature/**
+jobs:
+  quality_checks:
+    if: startsWith(github.ref_name, 'feature') && github.event_name == 'push'
+    runs-on: ubuntu-22.04
+    steps:
+      - name: perform the code quility
+        run: echo "performing the quility checks on the code"
+  dev_deploy:
+    if: github.ref_name == 'develop' && github.event_name == 'push'
+    runs-on: ubuntu-22.04
+    steps:
+      - name: dev deploy
+        run: echo "deploying the code to dev env"
+  prod_deploy:
+    if: github.ref_name == 'main' && github.event_name == 'push'
+    runs-on: ubuntu-22.04
+    steps:
+      - name: prod deploy
+        run: echo "deploying to prod"
+  success_notfiy:
+    needs:
+      - 'dev_deploy'
+      - 'prod_deploy'
+      - 'quality_checks'
+    if: always() && !failure()
+    runs-on: ubuntu-22.04
+    steps:
+      - name: notfiy success
+        run: echo "success email to be sent"
+        
+  
+        
+  
